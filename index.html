@@ -313,3 +313,30 @@
         ctx.lineTo(shootingStar.x - shootingStar.len, shootingStar.y - shootingStar.len * 0.5);
         ctx.stroke();
 
+Gunakan kode dengan hati-hati.
+shootingStar.x += shootingStar.speed;
+shootingStar.y += shootingStar.speed * 0.5;
+shootingStar.alpha -= 0.022;
+if (shootingStar.alpha <= 0) shootingStar = null;
+}
+ctx.drawImage(flowerCanvas, 0, 0);
+fireflies.forEach(f => {
+f.x += f.vx;
+f.y += f.vy;
+f.phase += 0.04;
+if (f.y < -10) { f.y = h + 10; f.x = Math.random() * w; }
+if (f.x < -10) f.x = w + 10;
+if (f.x > w + 10) f.x = -10;
+const alpha = 0.3 + Math.abs(Math.sin(f.phase)) * 0.7;
+ctx.fillStyle = rgba(253, 224, 71, ${alpha});
+ctx.shadowBlur = 10;
+ctx.shadowColor = '#facc15';
+ctx.beginPath();
+ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+ctx.fill();
+ctx.shadowBlur = 0;
+});
+requestAnimationFrame(animate);
+}
+init();
+animate();
